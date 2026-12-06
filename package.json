@@ -1,0 +1,33 @@
+{
+  "name": "mercado-andino-reto18",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reto 18: la misma tienda en version pesada y optimizada, con mediciones reales",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/servidor.mjs",
+    "imagenes": "node scripts/generar-imagenes.mjs",
+    "construir": "node scripts/construir.mjs",
+    "test": "node scripts/probar-paridad.mjs",
+    "medir": "node scripts/medir.mjs",
+    "medir:rapido": "node scripts/medir.mjs --rapido",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/lato": "^5.3.1",
+    "@fontsource/open-sans": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "animate.css": "^4.1.1",
+    "bootstrap": "^5.3.9",
+    "chrome-launcher": "^1.2.3",
+    "esbuild": "^0.28.2",
+    "jquery": "^4.1.0",
+    "lighthouse": "^13.7.0",
+    "lodash": "^4.18.1",
+    "moment": "^2.31.0",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}

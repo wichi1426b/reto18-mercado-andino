@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado Andino — versión optimizada</title>
+<meta name="description" content="Catálogo de productos bolivianos: textiles, café, alimentos andinos y artesanías.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%238c2f39'/%3E%3Cpath d='M6 29 16 13l6 9 4-5 8 12z' fill='%23fff'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+<script src="../medidor/medidor.js" defer></script>
+<script src="app.min.js?v=VERSION" defer></script>
+</head>
+<body>
+<!--ICONOS-->
+<div class="ma-progreso" id="progreso"></div>
+<header class="ma-header" id="header">
+  <a class="ma-logo" href="#inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#8c2f39"/><path d="M6 29 16 13l6 9 4-5 8 12z" fill="#fff"/><circle cx="29" cy="11" r="3.5" fill="#f2b441"/></svg>
+    <span>Mercado Andino</span>
+  </a>
+  <nav class="ma-menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="../">Comparación</a>
+  </nav>
+  <button type="button" class="ma-carrito-btn" id="abrir-carrito" aria-label="Abrir carrito">
+    <svg class="ic" aria-hidden="true"><use href="#i-cart-shopping"/></svg>
+    <span class="ma-contador" id="contador">0</span>
+  </button>
+</header>
+
+<main>
+  <section class="ma-hero" id="inicio">
+    <div class="ma-slide activa">
+      <picture>
+        <source type="image/avif" srcset="img/hero-1-480.avif 480w, img/hero-1-800.avif 800w, img/hero-1-1200.avif 1200w, img/hero-1-1600.avif 1600w" sizes="(max-width: 600px) 600px, 100vw">
+        <img src="img/hero-1-800.webp" srcset="img/hero-1-480.webp 480w, img/hero-1-800.webp 800w, img/hero-1-1200.webp 1200w, img/hero-1-1600.webp 1600w" sizes="(max-width: 600px) 600px, 100vw" width="1600" height="800" alt="Salar de Uyuni" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="ma-slide">
+      <picture>
+        <source type="image/avif" data-srcset="img/hero-2-480.avif 480w, img/hero-2-800.avif 800w, img/hero-2-1200.avif 1200w, img/hero-2-1600.avif 1600w" sizes="(max-width: 600px) 600px, 100vw">
+        <img data-srcset="img/hero-2-480.webp 480w, img/hero-2-800.webp 800w, img/hero-2-1200.webp 1200w, img/hero-2-1600.webp 1600w" sizes="(max-width: 600px) 600px, 100vw" width="1600" height="800" alt="Lago Titicaca" decoding="async">
+      </picture>
+    </div>
+    <div class="ma-slide">
+      <picture>
+        <source type="image/avif" data-srcset="img/hero-3-480.avif 480w, img/hero-3-800.avif 800w, img/hero-3-1200.avif 1200w, img/hero-3-1600.avif 1600w" sizes="(max-width: 600px) 600px, 100vw">
+        <img data-srcset="img/hero-3-480.webp 480w, img/hero-3-800.webp 800w, img/hero-3-1200.webp 1200w, img/hero-3-1600.webp 1600w" sizes="(max-width: 600px) 600px, 100vw" width="1600" height="800" alt="Mercado artesanal andino" decoding="async">
+      </picture>
+    </div>
+    <div class="ma-hero-texto">
+      <span class="ma-etiqueta" id="etiqueta"><svg class="ic" aria-hidden="true"><use href="#i-truck-fast"/></svg> Envíos a toda Bolivia</span>
+      <h1>Lo mejor de Bolivia, directo a tu puerta</h1>
+      <p>Textiles, café, alimentos andinos y artesanías de productores locales.</p>
+      <a class="ma-boton" href="#productos">Ver productos</a>
+    </div>
+  </section>
+
+  <section class="ma-seccion" id="productos">
+    <h2>Nuestros productos</h2>
+    <div class="ma-barra">
+      <label class="ma-buscador">
+        <svg class="ic" aria-hidden="true"><use href="#i-magnifying-glass"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar por nombre…" aria-label="Buscar por nombre" autocomplete="off">
+      </label>
+      <select id="categoria" aria-label="Filtrar por categoría">
+        <option value="">Todas las categorías</option>
+        <option>Textiles</option>
+        <option>Café y bebidas</option>
+        <option>Alimentos andinos</option>
+        <option>Artesanías</option>
+      </select>
+      <select id="orden" aria-label="Ordenar por precio">
+        <option value="">Ordenar: destacados</option>
+        <option value="asc">Precio: menor a mayor</option>
+        <option value="desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+    <p class="ma-resultados" id="resultados" aria-live="polite">Cargando productos…</p>
+    <div class="ma-grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="ma-footer" id="nosotros">
+  <strong>Mercado Andino</strong>
+  <p>Productos bolivianos de productores y artesanos locales.</p>
+  <p>Reto 18 · William Joel Ramos Barriga · CI 12813751</p>
+  <p>Stock actualizado a las <span id="hora">--:--:--</span></p>
+  <p><a href="../creditos.html">Créditos de las fotografías</a></p>
+  <div class="ma-redes" aria-hidden="true">
+    <svg class="ic"><use href="#i-whatsapp"/></svg>
+    <svg class="ic"><use href="#i-facebook"/></svg>
+    <svg class="ic"><use href="#i-instagram"/></svg>
+  </div>
+</footer>
+
+<div class="ma-fondo" id="fondo" hidden></div>
+<aside class="ma-carrito" id="carrito" aria-label="Carrito de compras">
+  <div class="ma-carrito-cab">
+    <h2>Tu carrito</h2>
+    <button type="button" class="ma-icono-btn" id="cerrar-carrito" aria-label="Cerrar carrito"><svg class="ic" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <p class="ma-vacio" id="vacio">Tu carrito está vacío.</p>
+  <ul class="ma-items" id="items"></ul>
+  <div class="ma-carrito-pie"><span>Total</span><span id="total">Bs 0.00</span></div>
+</aside>
+
+<dialog class="ma-detalle" id="detalle">
+  <button type="button" class="ma-icono-btn ma-cerrar-detalle" id="cerrar-detalle" aria-label="Cerrar detalle"><svg class="ic" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  <div id="detalle-foto"></div>
+  <div class="ma-detalle-info">
+    <span class="ma-categoria" id="detalle-categoria"></span>
+    <h2 id="detalle-nombre"></h2>
+    <p id="detalle-desc"></p>
+    <p class="ma-precio" id="detalle-precio"></p>
+    <p class="ma-stock" id="detalle-stock"></p>
+    <button type="button" class="ma-boton" id="detalle-agregar"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Agregar al carrito</button>
+  </div>
+</dialog>
+</body>
+</html>

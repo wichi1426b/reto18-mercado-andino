@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto 18 — Pesada vs Optimizada · William Joel Ramos Barriga</title>
+<meta name="description" content="La misma tienda construida de dos formas, con mediciones técnicas reales de datos, tiempo y CPU.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%238c2f39'/%3E%3Cpath d='M6 29 16 13l6 9 4-5 8 12z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root { --pesada: #eb6834; --optimizada: #2a78d6; --tinta: #1c1b1a; --gris: #5f5c58; --borde: #e4e1dc; --fondo: #f6f5f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main, header > div, footer { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+  header { padding: 36px 0 30px; background: #fff; border-bottom: 1px solid var(--borde); }
+  .reto { margin: 0; color: var(--gris); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; }
+  h2 { margin: 38px 0 12px; font-size: 22px; }
+  h3 { margin: 0 0 10px; font-size: 15px; }
+  .autor { margin: 0 0 18px; font-weight: 600; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .botones a { padding: 13px 22px; border: 2px solid; border-radius: 10px; color: var(--tinta); font-weight: 700; text-decoration: none; }
+  .botones a.p { border-color: var(--pesada); } .botones a.o { border-color: var(--optimizada); }
+  .botones a:hover { background: var(--fondo); }
+  a { color: #1d5fb0; }
+  .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 18px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .cifra b { display: block; font-size: 40px; line-height: 1.15; }
+  .cifra span { color: var(--gris); font-size: 14px; }
+  .leyenda { display: flex; gap: 20px; margin: 0 0 12px; font-size: 14px; }
+  .leyenda i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; }
+  .barra { display: grid; grid-template-columns: 82px 1fr 82px; align-items: center; gap: 8px; margin-top: 2px; font-size: 13px; }
+  .pista { height: 18px; border-left: 1px solid var(--borde); }
+  .relleno { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
+  .barra b { text-align: right; white-space: nowrap; }
+  .desplazable { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+  .num td:not(:first-child), .num th:not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nota { color: var(--gris); font-size: 14px; }
+  .aviso { border-left: 4px solid #d69e00; }
+  footer { margin-top: 40px; padding-bottom: 40px; color: var(--gris); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="reto">Reto 18 · Rendimiento web, datos y batería</p>
+    <h1>La misma tienda, una fracción de los datos</h1>
+    <p class="autor">William Joel Ramos Barriga · CI 12813751 · Ingeniería de Sistemas</p>
+    <p><strong>Problema del cliente:</strong> «Las páginas y sistemas actuales son tan pesados que consumen una cantidad absurda de datos y batería».</p>
+    <p><strong>Solución:</strong> «Mercado Andino», un catálogo de productos bolivianos construido dos veces. Mismos productos, mismo diseño y mismas funciones; lo único que cambia es <em>cómo</em> está construido.</p>
+    <div class="botones">
+      <a class="p" href="pesada/">Abrir versión pesada →</a>
+      <a class="o" href="optimizada/">Abrir versión optimizada →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2>Resultado</h2>
+  <div class="cifras" id="cifras"></div>
+
+  <h2>Comparación gráfica</h2>
+  <p class="leyenda"><span><i style="background:var(--pesada)"></i>Pesada</span><span><i style="background:var(--optimizada)"></i>Optimizada</span><span class="nota">Barra más corta = mejor</span></p>
+  <div class="rejilla" id="graficos"></div>
+
+  <h2>Tabla de mediciones</h2>
+  <div class="tarjeta desplazable"><table class="num" id="tabla"><tbody><tr><td>Cargando resultados…</td></tr></tbody></table></div>
+  <p class="nota" id="condiciones"></p>
+
+  <h2>Lighthouse (auditoría de Google, perfil móvil)</h2>
+  <div class="tarjeta desplazable" id="lighthouse">Sin datos: ejecute <code>npm run lighthouse</code>.</div>
+
+  <h2>Tus mediciones en vivo (este navegador)</h2>
+  <div class="tarjeta desplazable">
+    <table class="num" id="vivo"></table>
+    <p class="nota">Abre cada versión, recórrela unos segundos y vuelve aquí: el medidor flotante guarda sus datos en este navegador. <button type="button" id="borrar">Borrar</button></p>
+  </div>
+
+  <h2>Qué cambia por dentro</h2>
+  <div class="tarjeta desplazable"><table>
+    <thead><tr><th>Aspecto</th><th>Pesada</th><th>Optimizada</th><th>Ahorra</th></tr></thead>
+    <tbody>
+      <tr><td>Imágenes</td><td>JPG originales de 3000 px</td><td>AVIF/WebP en 4 tamaños (srcset)</td><td>Datos</td></tr>
+      <tr><td>Carga de fotos</td><td>Todas de golpe</td><td>Diferida (lazy); banner con prioridad alta</td><td>Datos y tiempo</td></tr>
+      <tr><td>Librerías</td><td>Bootstrap, jQuery, Lodash, Moment, Font Awesome, Animate.css</td><td>Ninguna; iconos SVG en línea</td><td>Datos y CPU</td></tr>
+      <tr><td>Fuentes</td><td>4 familias web, ~20 archivos</td><td>Fuentes del sistema</td><td>Datos</td></tr>
+      <tr><td>Animaciones</td><td>JavaScript con setInterval</td><td>CSS (transform/opacity)</td><td>CPU / batería</td></tr>
+      <tr><td>Scroll y resize</td><td>Sin límite</td><td>Pasivo, una vez por fotograma</td><td>CPU</td></tr>
+      <tr><td>Stock</td><td>Consulta cada 2 s</td><td>Cada 60 s, solo si se mira, con ETag</td><td>Datos y batería</td></tr>
+      <tr><td>Buscador</td><td>Repinta todo en cada tecla</td><td>Debounce y delegación de eventos</td><td>CPU</td></tr>
+      <tr><td>Archivos</td><td>Sin minificar, <code>no-store</code></td><td>Minificados, caché de un año</td><td>Datos en cada visita</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Sobre la batería y el CO₂</h2>
+  <div class="tarjeta aviso">
+    <p><strong>El navegador no permite medir la batería directamente.</strong> Como indicadores aceptados del consumo de energía se usan el <strong>tiempo de CPU</strong> (el procesador gasta energía mientras trabaja) y los <strong>datos de red</strong> (la antena del celular gasta energía mientras transmite).</p>
+    <p>El CO₂ por visita se estima con el modelo <em>Sustainable Web Design</em> (v4): GB transferidos × 0,3 kWh/GB × 494 g CO₂e/kWh. Es una estimación, no una medición directa.</p>
+    <p id="mil"></p>
+  </div>
+
+  <h2>Pruebas y evidencias</h2>
+  <ul>
+    <li><a href="resultados/PARIDAD.md">Prueba de paridad</a>: los mismos pasos dan el mismo resultado en las dos versiones.</li>
+    <li><a href="resultados/RESULTADOS.md">Informe de mediciones</a> y <a href="resultados/resultados.json">datos en JSON</a> (cada corrida).</li>
+  </ul>
+</main>
+<footer>Proyecto académico · Presupuesto cero: solo herramientas libres y gratuitas · <a href="creditos.html">Créditos de fotografías</a></footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const kb = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(2)} MB` : `${(b / 1024).toFixed(1)} KB`);
+  const seg = (ms) => (ms == null ? '—' : ms >= 60000 ? `${(ms / 60000).toFixed(1)} min` : ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${Math.round(ms)} ms`);
+  const num = (n) => String(Math.round(n * 10) / 10);
+  const gramos = (g) => `${g.toFixed(3)} g`;
+  const ahorro = (a, b) => (a > 0 && b != null ? Math.round((1 - b / a) * 1000) / 10 : null);
+  const pct = (v) => (v == null ? '—' : v >= 0 ? `${String(v).replace('.', ',')} % menos` : `${String(-v).replace('.', ',')} % más`);
+
+  const FILAS = [
+    ['bytesTotal', 'Datos totales de una visita', kb],
+    ['peticionesTotal', 'Peticiones totales', num],
+    ['bytesCarga', 'Datos hasta el evento load', kb],
+    ['tiempoCarga', 'Tiempo de carga (evento load)', seg],
+    ['tiempoCompleto', 'Tiempo hasta tener todas las fotos', seg],
+    ['fcp', 'Primer contenido visible (FCP)', seg],
+    ['lcp', 'Contenido principal visible (LCP)', seg],
+    ['tbt', 'Tiempo bloqueado por JavaScript', seg],
+    ['cpuScript30s', 'CPU en scripts durante 30 s de uso', seg],
+    ['cpuTarea30s', 'CPU total durante 30 s de uso', seg],
+    ['bytesExtra30s', 'Datos extra durante 30 s de uso', kb],
+    ['peticionesExtra30s', 'Peticiones extra durante 30 s de uso', num],
+    ['memoria', 'Memoria JavaScript usada', kb],
+    ['bytesSegundaVisita', 'Datos en la segunda visita', kb],
+    ['co2', 'CO₂ estimado por visita', gramos],
+  ];
+  const GRAFICOS = ['bytesTotal', 'tiempoCompleto', 'lcp', 'cpuTarea30s', 'peticionesTotal', 'bytesSegundaVisita'];
+
+  const leer = (ruta) => fetch(ruta, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const cifra = (valor, texto) => `<div class="tarjeta cifra"><b>${valor}</b><span>${texto}</span></div>`;
+
+  async function mostrar() {
+    const medicion = await leer('resultados/resultados.json');
+    const faro = await leer('resultados/lighthouse.json');
+
+    if (medicion) {
+      const p = medicion.versiones.pesada.promedio;
+      const o = medicion.versiones.optimizada.promedio;
+      $('cifras').innerHTML =
+        cifra(`${String(ahorro(p.bytesTotal, o.bytesTotal)).replace('.', ',')} %`, `menos datos: ${kb(o.bytesTotal)} en vez de ${kb(p.bytesTotal)}`) +
+        cifra(`${String(ahorro(p.cpuTarea30s, o.cpuTarea30s)).replace('.', ',')} %`, 'menos trabajo del procesador durante 30 s de uso') +
+        cifra(`${Math.round(p.tiempoCompleto / o.tiempoCompleto)}×`, `más rápida en tener todo: ${seg(o.tiempoCompleto)} en vez de ${seg(p.tiempoCompleto)}`);
+
+      $('graficos').innerHTML = GRAFICOS.map((clave) => {
+        const [, nombre, formato] = FILAS.find((f) => f[0] === clave);
+        const max = Math.max(p[clave], o[clave]) || 1;
+        const barra = (etiqueta, v, color) => `<div class="barra" title="${etiqueta}: ${formato(v)}"><span>${etiqueta}</span><span class="pista"><span class="relleno" style="width:${(v / max) * 100}%;background:var(--${color})"></span></span><b>${formato(v)}</b></div>`;
+        return `<div class="tarjeta"><h3>${nombre}</h3>${barra('Pesada', p[clave], 'pesada')}${barra('Optimizada', o[clave], 'optimizada')}</div>`;
+      }).join('');
+
+      $('tabla').innerHTML = '<thead><tr><th>Medición</th><th>Pesada</th><th>Optimizada</th><th>Ahorro</th></tr></thead><tbody>' +
+        FILAS.map(([clave, nombre, formato]) => `<tr><td>${nombre}</td><td>${formato(p[clave])}</td><td>${formato(o[clave])}</td><td><strong>${pct(ahorro(p[clave], o[clave]))}</strong></td></tr>`).join('') + '</tbody>';
+
+      const f = medicion.perfil;
+      $('condiciones').textContent = `Medido el ${new Date(medicion.fecha).toLocaleDateString('es-BO')} con Playwright + Chrome DevTools Protocol en ${medicion.origen}. Red: ${f.red}. CPU ${f.cpu}× más lenta. Pantalla ${f.pantalla}. Promedio de ${f.corridas} corrida(s).`;
+      $('mil').textContent = `Con 10 000 visitas: la pesada transfiere ${(p.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(p.co2 * 10).toFixed(1)} kg de CO₂) y la optimizada ${(o.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(o.co2 * 10).toFixed(1)} kg).`;
+    } else {
+      $('tabla').innerHTML = '<tbody><tr><td>Todavía no hay resultados: ejecute <code>npm run medir</code>.</td></tr></tbody>';
+    }
+
+    if (faro) {
+      const fila = (nombre, clave, formato) => `<tr><td>${nombre}</td><td>${formato(faro.pesada[clave])}</td><td>${formato(faro.optimizada[clave])}</td></tr>`;
+      $('lighthouse').innerHTML = '<table class="num"><thead><tr><th>Métrica</th><th>Pesada</th><th>Optimizada</th></tr></thead><tbody>' +
+        fila('Puntaje de rendimiento', 'puntaje', (v) => `<strong>${v} / 100</strong>`) +
+        fila('Primer contenido visible (FCP)', 'fcp', seg) + fila('Contenido principal visible (LCP)', 'lcp', seg) +
+        fila('Total Blocking Time', 'tbt', seg) + fila('Peso total de la página', 'bytes', kb) +
+        '</tbody></table><p class="nota">Informes completos: <a href="resultados/lighthouse-pesada.html">pesada</a> · <a href="resultados/lighthouse-optimizada.html">optimizada</a></p>';
+    }
+  }
+
+  function mostrarVivo() {
+    const leerLocal = (v) => { try { return JSON.parse(localStorage.getItem(`medicion_${v}`)); } catch { return null; } };
+    const p = leerLocal('pesada');
+    const o = leerLocal('optimizada');
+    const filas = [
+      ['Datos transferidos', 'bytes', kb], ['Peticiones', 'peticiones', num], ['Carga completa', 'carga', seg],
+      ['LCP', 'lcp', seg], ['Bloqueo por JavaScript', 'bloqueado', seg], ['Memoria JS', 'memoria', kb],
+      ['Segundos observados', 'segundos', num],
+    ];
+    const valor = (d, clave, formato) => (d && d[clave] != null ? formato(d[clave]) : '—');
+    $('vivo').innerHTML = '<thead><tr><th>Medidor en vivo</th><th>Pesada</th><th>Optimizada</th></tr></thead><tbody>' +
+      filas.map(([nombre, clave, formato]) => `<tr><td>${nombre}</td><td>${valor(p, clave, formato)}</td><td>${valor(o, clave, formato)}</td></tr>`).join('') + '</tbody>';
+  }
+
+  $('borrar').addEventListener('click', () => {
+    localStorage.removeItem('medicion_pesada');
+    localStorage.removeItem('medicion_optimizada');
+    mostrarVivo();
+  });
+  addEventListener('storage', mostrarVivo);
+  addEventListener('pageshow', mostrarVivo);
+  mostrar();
+})();
+</script>
+</body>
+</html>

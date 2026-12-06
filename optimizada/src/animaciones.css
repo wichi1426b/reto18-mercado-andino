@@ -1,0 +1,15 @@
+/* Solo la versión optimizada: animaciones con CSS (transform/opacity), sin JavaScript. */
+dialog.ma-detalle { padding: 0; }
+dialog.ma-detalle::backdrop { background: rgb(0 0 0 / .55); }
+.ma-slide { transition: opacity .8s; }
+.ma-carrito { transition: transform .25s, visibility .25s; }
+.ma-card { animation: entrar .4s ease-out; }
+.ma-etiqueta { animation: latido 1.8s ease-in-out infinite; }
+.ma-contador.salto { animation: salto .35s ease-out; }
+@keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
+@keyframes latido { 50% { transform: scale(1.06); } }
+@keyframes salto { 40% { transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

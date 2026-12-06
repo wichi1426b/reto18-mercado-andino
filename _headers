@@ -1,0 +1,12 @@
+# Equivalente de vercel.json para Netlify
+/pesada/*
+  Cache-Control: no-store
+
+/optimizada/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/optimizada/app.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: no-cache

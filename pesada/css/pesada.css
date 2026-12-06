@@ -1,0 +1,15 @@
+/* Ajustes de la versión pesada: varias fuentes web y compatibilidad con Bootstrap. */
+:root { --animate-duration: .4s; }
+body { font-family: 'Open Sans', sans-serif; }
+h1, h2 { font-family: 'Inter', sans-serif; }
+.ma-menu, .ma-boton, .ma-card-nombre, .ma-item-nombre, select, input { font-family: 'Roboto', sans-serif; }
+.ma-logo, .ma-precio, .ma-categoria, .ma-etiqueta, .ma-carrito-pie { font-family: 'Lato', sans-serif; }
+
+/* Carrusel de Bootstrap ocupando todo el banner */
+.ma-hero .carousel, .ma-hero .carousel-inner, .ma-hero .carousel-item { height: 100%; }
+.ma-hero .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Ventana de detalle con el modal de Bootstrap */
+.modal-dialog.ma-detalle-caja { max-width: min(600px, 94vw); margin-left: auto; margin-right: auto; }
+.modal-content.ma-detalle { width: 100%; }
+.modal-backdrop.show { opacity: .55; }

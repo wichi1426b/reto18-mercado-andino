@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos — Mercado Andino</title>
+<style>body{max-width:760px;margin:0 auto;padding:24px;font:15px/1.6 system-ui,sans-serif}li{margin-bottom:8px}</style>
+</head>
+<body>
+<p><a href="./">← Volver a la comparación</a></p>
+<h1>Créditos</h1>
+<p>Fotografías de Wikimedia Commons, recortadas y redimensionadas para este proyecto académico. Cada una conserva su licencia original. Los productos, precios y existencias son ficticios.</p>
+<ul id="lista"></ul>
+<p>Iconos: Font Awesome Free (CC BY 4.0).</p>
+<script>
+fetch('data/creditos.json').then((r) => r.json()).then((lista) => {
+  for (const c of lista) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = c.fuente;
+    a.textContent = c.titulo;
+    li.append(a, ` — ${c.autor || 'autor no indicado'} (${c.licencia || 'ver fuente'})`);
+    document.getElementById('lista').append(li);
+  }
+});
+</script>
+</body>
+</html>

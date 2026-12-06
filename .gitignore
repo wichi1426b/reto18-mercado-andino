@@ -1,0 +1,5 @@
+node_modules/
+resultados/resultados-rapido.json
+.vercel/
+.netlify/
+*.log

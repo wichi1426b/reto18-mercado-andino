@@ -1,0 +1,28 @@
+{
+  "productos": [
+    { "id": 1, "nombre": "Aguayo tradicional", "categoria": "Textiles", "precio": 180, "stock": 12, "imagen": "aguayo", "descripcion": "Tejido multicolor hecho en telar por artesanas del altiplano. Sirve como manta, adorno o para cargar." },
+    { "id": 2, "nombre": "Café en grano de Yungas", "categoria": "Café y bebidas", "precio": 65, "stock": 40, "imagen": "cafe-grano", "descripcion": "Café de altura cultivado en los Yungas de La Paz, tostado medio. Bolsa de 500 g." },
+    { "id": 3, "nombre": "Quinua real", "categoria": "Alimentos andinos", "precio": 38, "stock": 60, "imagen": "quinua", "descripcion": "Quinua real tricolor del sur de Potosí, lavada y lista para cocinar. Bolsa de 1 kg." },
+    { "id": 4, "nombre": "Charango artesanal", "categoria": "Artesanías", "precio": 850, "stock": 4, "imagen": "charango", "descripcion": "Charango de madera tallada, de diez cuerdas, con funda incluida." },
+    { "id": 5, "nombre": "Chompa de alpaca", "categoria": "Textiles", "precio": 320, "stock": 15, "imagen": "chompa-alpaca", "descripcion": "Chompa de fibra de alpaca, suave y abrigada, con guardas andinas." },
+    { "id": 6, "nombre": "Mate de coca", "categoria": "Café y bebidas", "precio": 18, "stock": 80, "imagen": "mate-coca", "descripcion": "Infusión tradicional de hoja de coca. Caja de 100 sobres." },
+    { "id": 7, "nombre": "Castaña amazónica", "categoria": "Alimentos andinos", "precio": 55, "stock": 35, "imagen": "castana", "descripcion": "Castaña de la Amazonía boliviana (Pando y Beni), pelada. Bolsa de 500 g." },
+    { "id": 8, "nombre": "Máscara de diablada", "categoria": "Artesanías", "precio": 260, "stock": 7, "imagen": "mascara", "descripcion": "Máscara decorativa inspirada en la diablada del Carnaval de Oruro, pintada a mano." },
+    { "id": 9, "nombre": "Poncho andino", "categoria": "Textiles", "precio": 290, "stock": 9, "imagen": "poncho", "descripcion": "Poncho de lana en tonos naturales con flecos, tejido a telar." },
+    { "id": 10, "nombre": "Café molido", "categoria": "Café y bebidas", "precio": 42, "stock": 55, "imagen": "cafe-molido", "descripcion": "Café boliviano molido fino para cafetera o filtro. Paquete de 250 g." },
+    { "id": 11, "nombre": "Chuño seleccionado", "categoria": "Alimentos andinos", "precio": 30, "stock": 45, "imagen": "chuno", "descripcion": "Papa deshidratada con la técnica ancestral de helada y sol del altiplano. Bolsa de 1 kg." },
+    { "id": 12, "nombre": "Zampoña", "categoria": "Artesanías", "precio": 95, "stock": 18, "imagen": "zampona", "descripcion": "Instrumento de viento andino hecho de caña, afinado en sol mayor." },
+    { "id": 13, "nombre": "Chullo de lana", "categoria": "Textiles", "precio": 45, "stock": 50, "imagen": "chullo", "descripcion": "Gorro con orejeras y diseños de colores, ideal para el frío." },
+    { "id": 14, "nombre": "Chocolate amazónico", "categoria": "Café y bebidas", "precio": 25, "stock": 70, "imagen": "chocolate", "descripcion": "Barra de chocolate oscuro con cacao silvestre del Beni. 100 g." },
+    { "id": 15, "nombre": "Miel de abeja pura", "categoria": "Alimentos andinos", "precio": 48, "stock": 28, "imagen": "miel", "descripcion": "Miel natural de los valles de Chuquisaca, sin aditivos. Frasco de 500 g." },
+    { "id": 16, "nombre": "Jarrón de cerámica pintada", "categoria": "Artesanías", "precio": 135, "stock": 11, "imagen": "ceramica", "descripcion": "Jarrón decorativo de cerámica esmaltada con motivos geométricos." },
+    { "id": 17, "nombre": "Chalina de alpaca", "categoria": "Textiles", "precio": 110, "stock": 30, "imagen": "chalina", "descripcion": "Chalina ligera de alpaca en varios colores." },
+    { "id": 18, "nombre": "Singani de altura", "categoria": "Café y bebidas", "precio": 89, "stock": 22, "imagen": "singani", "descripcion": "Destilado boliviano de uva moscatel de Alejandría. Botella de 750 ml. Venta solo a mayores de edad." },
+    { "id": 19, "nombre": "Amaranto andino", "categoria": "Alimentos andinos", "precio": 34, "stock": 33, "imagen": "amaranto", "descripcion": "Grano rico en proteínas, ideal para el desayuno. Bolsa de 500 g." },
+    { "id": 20, "nombre": "Canasta tejida", "categoria": "Artesanías", "precio": 75, "stock": 16, "imagen": "canasta", "descripcion": "Canasta de fibra vegetal tejida a mano, resistente y decorativa." },
+    { "id": 21, "nombre": "Bolso de aguayo", "categoria": "Textiles", "precio": 85, "stock": 26, "imagen": "bolso-aguayo", "descripcion": "Bolso con cierre, confeccionado con aguayo y correa ajustable." },
+    { "id": 22, "nombre": "Api morado", "categoria": "Café y bebidas", "precio": 15, "stock": 90, "imagen": "api", "descripcion": "Mezcla en polvo para preparar api de maíz morado con canela y clavo. 400 g." },
+    { "id": 23, "nombre": "Sal del Salar de Uyuni", "categoria": "Alimentos andinos", "precio": 12, "stock": 100, "imagen": "sal-uyuni", "descripcion": "Sal natural yodada extraída del salar más grande del mundo. Bolsa de 1 kg." },
+    { "id": 24, "nombre": "Aretes de plata", "categoria": "Artesanías", "precio": 210, "stock": 8, "imagen": "joyeria", "descripcion": "Aretes de plata trabajados en filigrana por orfebres bolivianos." }
+  ]
+}
