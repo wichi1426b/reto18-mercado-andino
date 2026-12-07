@@ -62,7 +62,6 @@
 
   <h2>Tabla de mediciones</h2>
   <div class="tarjeta desplazable"><table class="num" id="tabla"><tbody><tr><td>Cargando resultados…</td></tr></tbody></table></div>
-  <p class="nota" id="condiciones"></p>
 
 
 </main>
@@ -121,8 +120,6 @@
       $('tabla').innerHTML = '<thead><tr><th>Medición</th><th>Pesada</th><th>Optimizada</th><th>Ahorro</th></tr></thead><tbody>' +
         FILAS.map(([clave, nombre, formato]) => `<tr><td>${nombre}</td><td>${formato(p[clave])}</td><td>${formato(o[clave])}</td><td><strong>${pct(ahorro(p[clave], o[clave]))}</strong></td></tr>`).join('') + '</tbody>';
 
-      const f = medicion.perfil;
-      $('condiciones').textContent = `Medido el ${new Date(medicion.fecha).toLocaleDateString('es-BO')} con Playwright + Chrome DevTools Protocol en ${medicion.origen}. Red: ${f.red}. CPU ${f.cpu}× más lenta. Pantalla ${f.pantalla}. Promedio de ${f.corridas} corrida(s).`;
       if ($('mil')) $('mil').textContent = `Con 10 000 visitas: la pesada transfiere ${(p.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(p.co2 * 10).toFixed(1)} kg de CO₂) y la optimizada ${(o.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(o.co2 * 10).toFixed(1)} kg).`;
     } else {
       $('tabla').innerHTML = '<tbody><tr><td>Todavía no hay resultados: ejecute <code>npm run medir</code>.</td></tr></tbody>';
