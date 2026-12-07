@@ -1,6 +1,6 @@
 # Prueba de paridad: pesada vs optimizada
 
-Fecha: 6/12/2026, 7:40:43 p. m.
+Fecha: 6/12/2026, 8:49:49 p. m.
 
 | # | Paso (ejecutado en ambas versiones) | Resultado idéntico |
 |---|---|---|

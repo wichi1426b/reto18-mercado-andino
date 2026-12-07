@@ -11,6 +11,17 @@
 
 > **Cuidado con los datos móviles:** cada carga de la versión pesada descarga unos **48 MB**. Si usas tu celular como internet, haz la demo en `localhost` (la limitación de red de DevTools funciona igual) y muestra la URL publicada solo en la versión optimizada.
 
+## Cifras para memorizar (medición oficial: 3G lenta, CPU 4×, promedio de 3 corridas)
+
+| | Pesada | Optimizada |
+|---|---:|---:|
+| Datos de una visita | 46,5 MB | 427 KB (**99 % menos**) |
+| Tener todas las fotos | 16 minutos | 10 segundos |
+| CPU en 30 s de uso | 15,9 s | 2 s (**88 % menos**) |
+| Peticiones | 549 | 29 |
+| Segunda visita | 47,5 MB | 0,7 KB |
+| Lighthouse | 64 / 100 | 100 / 100 |
+
 ## Demo paso a paso
 
 ### 1. El problema (40 s) — portada
@@ -29,7 +40,7 @@
 - Señalar `productos.json` repitiéndose **cada 2 segundos** y el medidor flotante.
 - «Esto lo paga el usuario con su saldo y su batería.»
 
-**No esperes a que termine**: en 3G tarda muchos minutos. Eso ya es la demostración.
+**No esperes a que termine**: en 3G lenta tarda unos **16 minutos**. Eso ya es la demostración.
 
 ### 4. Versión optimizada (1 min 30 s)
 - Pestaña nueva → `…/optimizada/` → `F12` → Network → **Disable cache** → **3G** → `Ctrl + R`.
