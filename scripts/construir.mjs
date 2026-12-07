@@ -22,7 +22,7 @@ const simbolos = Object.entries(ICONOS).flatMap(([estilo, nombres]) => nombres.m
   const d = svg.match(/<path[^>]* d="([^"]+)"/)[1];
   return `<symbol id="i-${n}" viewBox="${viewBox}"><path d="${d}"/></symbol>`;
 })).join('');
-const sprite = `<!-- Iconos Font Awesome Free (CC BY 4.0) --><svg xmlns="http://www.w3.org/2000/svg" style="display:none">${simbolos}</svg>`;
+const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">${simbolos}</svg>`;
 
 const version = createHash('sha1').update(js.code).digest('hex').slice(0, 8);
 const html = leer('optimizada/src/index.html')

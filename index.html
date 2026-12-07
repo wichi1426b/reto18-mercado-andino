@@ -123,12 +123,12 @@
 
       const f = medicion.perfil;
       $('condiciones').textContent = `Medido el ${new Date(medicion.fecha).toLocaleDateString('es-BO')} con Playwright + Chrome DevTools Protocol en ${medicion.origen}. Red: ${f.red}. CPU ${f.cpu}× más lenta. Pantalla ${f.pantalla}. Promedio de ${f.corridas} corrida(s).`;
-      $('mil').textContent = `Con 10 000 visitas: la pesada transfiere ${(p.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(p.co2 * 10).toFixed(1)} kg de CO₂) y la optimizada ${(o.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(o.co2 * 10).toFixed(1)} kg).`;
+      if ($('mil')) $('mil').textContent = `Con 10 000 visitas: la pesada transfiere ${(p.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(p.co2 * 10).toFixed(1)} kg de CO₂) y la optimizada ${(o.bytesTotal * 10000 / 1e9).toFixed(1)} GB (≈ ${(o.co2 * 10).toFixed(1)} kg).`;
     } else {
       $('tabla').innerHTML = '<tbody><tr><td>Todavía no hay resultados: ejecute <code>npm run medir</code>.</td></tr></tbody>';
     }
 
-    if (faro) {
+    if (faro && $('lighthouse')) {
       const fila = (nombre, clave, formato) => `<tr><td>${nombre}</td><td>${formato(faro.pesada[clave])}</td><td>${formato(faro.optimizada[clave])}</td></tr>`;
       $('lighthouse').innerHTML = '<table class="num"><thead><tr><th>Métrica</th><th>Pesada</th><th>Optimizada</th></tr></thead><tbody>' +
         fila('Puntaje de rendimiento', 'puntaje', (v) => `<strong>${v} / 100</strong>`) +
@@ -139,6 +139,7 @@
   }
 
   function mostrarVivo() {
+    if (!$('vivo')) return;
     const leerLocal = (v) => { try { return JSON.parse(localStorage.getItem(`medicion_${v}`)); } catch { return null; } };
     const p = leerLocal('pesada');
     const o = leerLocal('optimizada');
@@ -152,7 +153,7 @@
       filas.map(([nombre, clave, formato]) => `<tr><td>${nombre}</td><td>${valor(p, clave, formato)}</td><td>${valor(o, clave, formato)}</td></tr>`).join('') + '</tbody>';
   }
 
-  $('borrar').addEventListener('click', () => {
+  $('borrar')?.addEventListener('click', () => {
     localStorage.removeItem('medicion_pesada');
     localStorage.removeItem('medicion_optimizada');
     mostrarVivo();

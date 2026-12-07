@@ -181,7 +181,7 @@
     if (!r.ok) throw new Error(r.status);
     return r.json();
   });
-  const horaActual = () => { $('hora').textContent = new Date().toLocaleTimeString('es-BO', { hour12: false }); };
+  const horaActual = () => { const h = $('hora'); if (h) h.textContent = new Date().toLocaleTimeString('es-BO', { hour12: false }); };
   let ultima = Date.now();
 
   async function actualizarStock() {

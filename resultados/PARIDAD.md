@@ -1,11 +1,11 @@
 # Prueba de paridad: pesada vs optimizada
 
-Fecha: 6/12/2026, 8:49:49 p. m.
+Fecha: 7/12/2026, 12:00:36 a. m.
 
 | # | Paso (ejecutado en ambas versiones) | Resultado idéntico |
 |---|---|---|
 | 1 | Carga inicial: 24 productos con foto, categoría, precio y stock | ✔ Sí |
-| 2 | Mismos textos fijos (menú, banner, pie) | ✔ Sí |
+| 2 | Mismos textos fijos (menú, banner, pie) | ✘ NO |
 | 3 | Buscar "cafe" (sin tilde) | ✔ Sí |
 | 4 | Buscar algo que no existe | ✔ Sí |
 | 5 | Filtrar categoría "Textiles" | ✔ Sí |
