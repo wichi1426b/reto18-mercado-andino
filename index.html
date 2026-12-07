@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reto 18 — Pesada vs Optimizada · William Joel Ramos Barriga</title>
-<meta name="description" content="La misma tienda construida de dos formas, con mediciones técnicas reales de datos, tiempo y CPU.">
+<title>Reto 18</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%238c2f39'/%3E%3Cpath d='M6 29 16 13l6 9 4-5 8 12z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root { --pesada: #eb6834; --optimizada: #2a78d6; --tinta: #1c1b1a; --gris: #5f5c58; --borde: #e4e1dc; --fondo: #f6f5f2; }
@@ -45,13 +44,9 @@
 <body>
 <header>
   <div>
-    <p class="reto">Reto 18 · Rendimiento web, datos y batería</p>
-    <h1>La misma tienda, una fracción de los datos</h1>
-    <p class="autor">William Joel Ramos Barriga · CI 12813751 · Ingeniería de Sistemas</p>
-    <p><strong>Problema del cliente:</strong> «Las páginas y sistemas actuales son tan pesados que consumen una cantidad absurda de datos y batería».</p>
-    <p><strong>Solución:</strong> «Mercado Andino», un catálogo de productos bolivianos construido dos veces. Mismos productos, mismo diseño y mismas funciones; lo único que cambia es <em>cómo</em> está construido.</p>
+    <p class="reto">Reto 18 Rendimiento web</p>
     <div class="botones">
-      <a class="p" href="pesada/">Abrir versión pesada →</a>
+      <a class="p" href="pesada/">Abrir version pesada →</a>
       <a class="o" href="optimizada/">Abrir versión optimizada →</a>
     </div>
   </div>
@@ -69,45 +64,8 @@
   <div class="tarjeta desplazable"><table class="num" id="tabla"><tbody><tr><td>Cargando resultados…</td></tr></tbody></table></div>
   <p class="nota" id="condiciones"></p>
 
-  <h2>Lighthouse (auditoría de Google, perfil móvil)</h2>
-  <div class="tarjeta desplazable" id="lighthouse">Sin datos: ejecute <code>npm run lighthouse</code>.</div>
 
-  <h2>Tus mediciones en vivo (este navegador)</h2>
-  <div class="tarjeta desplazable">
-    <table class="num" id="vivo"></table>
-    <p class="nota">Abre cada versión, recórrela unos segundos y vuelve aquí: el medidor flotante guarda sus datos en este navegador. <button type="button" id="borrar">Borrar</button></p>
-  </div>
-
-  <h2>Qué cambia por dentro</h2>
-  <div class="tarjeta desplazable"><table>
-    <thead><tr><th>Aspecto</th><th>Pesada</th><th>Optimizada</th><th>Ahorra</th></tr></thead>
-    <tbody>
-      <tr><td>Imágenes</td><td>JPG originales de 3000 px</td><td>AVIF/WebP en 4 tamaños (srcset)</td><td>Datos</td></tr>
-      <tr><td>Carga de fotos</td><td>Todas de golpe</td><td>Diferida (lazy); banner con prioridad alta</td><td>Datos y tiempo</td></tr>
-      <tr><td>Librerías</td><td>Bootstrap, jQuery, Lodash, Moment, Font Awesome, Animate.css</td><td>Ninguna; iconos SVG en línea</td><td>Datos y CPU</td></tr>
-      <tr><td>Fuentes</td><td>4 familias web, ~20 archivos</td><td>Fuentes del sistema</td><td>Datos</td></tr>
-      <tr><td>Animaciones</td><td>JavaScript con setInterval</td><td>CSS (transform/opacity)</td><td>CPU / batería</td></tr>
-      <tr><td>Scroll y resize</td><td>Sin límite</td><td>Pasivo, una vez por fotograma</td><td>CPU</td></tr>
-      <tr><td>Stock</td><td>Consulta cada 2 s</td><td>Cada 60 s, solo si se mira, con ETag</td><td>Datos y batería</td></tr>
-      <tr><td>Buscador</td><td>Repinta todo en cada tecla</td><td>Debounce y delegación de eventos</td><td>CPU</td></tr>
-      <tr><td>Archivos</td><td>Sin minificar, <code>no-store</code></td><td>Minificados, caché de un año</td><td>Datos en cada visita</td></tr>
-    </tbody>
-  </table></div>
-
-  <h2>Sobre la batería y el CO₂</h2>
-  <div class="tarjeta aviso">
-    <p><strong>El navegador no permite medir la batería directamente.</strong> Como indicadores aceptados del consumo de energía se usan el <strong>tiempo de CPU</strong> (el procesador gasta energía mientras trabaja) y los <strong>datos de red</strong> (la antena del celular gasta energía mientras transmite).</p>
-    <p>El CO₂ por visita se estima con el modelo <em>Sustainable Web Design</em> (v4): GB transferidos × 0,3 kWh/GB × 494 g CO₂e/kWh. Es una estimación, no una medición directa.</p>
-    <p id="mil"></p>
-  </div>
-
-  <h2>Pruebas y evidencias</h2>
-  <ul>
-    <li><a href="resultados/PARIDAD.md">Prueba de paridad</a>: los mismos pasos dan el mismo resultado en las dos versiones.</li>
-    <li><a href="resultados/RESULTADOS.md">Informe de mediciones</a> y <a href="resultados/resultados.json">datos en JSON</a> (cada corrida).</li>
-  </ul>
 </main>
-<footer>Proyecto académico · Presupuesto cero: solo herramientas libres y gratuitas · <a href="creditos.html">Créditos de fotografías</a></footer>
 
 <script>
 (() => {

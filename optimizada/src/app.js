@@ -1,4 +1,3 @@
-// Mercado Andino — versión optimizada: JavaScript puro, sin librerías.
 (() => {
   const $ = (id) => document.getElementById(id);
   const grid = $('grid');
@@ -17,7 +16,6 @@
     try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch { return []; }
   }
 
-  // El navegador elige UN solo archivo según el tamaño y la pantalla.
   const juego = (img, formato) => [320, 480, 720, 960].map((w) => `../optimizada/img/${img}-${w}.${formato} ${w}w`).join(', ');
   const foto = (p, sizes, extra) => `<picture>
     <source type="image/avif" srcset="${juego(p.imagen, 'avif')}" sizes="${sizes}">
@@ -40,7 +38,6 @@
     return el;
   }
 
-  // Filtrar y ordenar reutiliza las tarjetas ya creadas: no se vuelven a pintar.
   function aplicarFiltros() {
     const texto = normalizar($('buscar').value);
     const categoria = $('categoria').value;
@@ -119,7 +116,6 @@
     $('detalle').showModal();
   }
 
-  // Delegación de eventos: un solo listener para las 24 tarjetas.
   grid.addEventListener('click', (e) => {
     const el = e.target.closest('.ma-card');
     if (!el) return;
@@ -142,7 +138,6 @@
   $('detalle').addEventListener('click', (e) => { if (e.target === $('detalle')) $('detalle').close(); });
   $('detalle-agregar').addEventListener('click', () => agregar(detalleId));
 
-  // Debounce: filtra cuando la persona deja de escribir, no en cada tecla.
   let espera;
   $('buscar').addEventListener('input', () => {
     clearTimeout(espera);
@@ -151,7 +146,6 @@
   $('categoria').addEventListener('change', aplicarFiltros);
   $('orden').addEventListener('change', aplicarFiltros);
 
-  // Scroll: listener pasivo y como máximo un cálculo por fotograma.
   let pendiente = false;
   addEventListener('scroll', () => {
     if (pendiente) return;
@@ -164,7 +158,6 @@
     });
   }, { passive: true });
 
-  // Carrusel: cada foto se descarga justo antes de mostrarse, y solo si el banner está en pantalla.
   const slides = document.querySelectorAll('.ma-slide');
   let actual = 0;
   let bannerVisible = true;
@@ -184,7 +177,6 @@
     }, 5000);
   }
 
-  // Datos: una sola carga; el stock se revisa cada 60 s y solo con la pestaña visible.
   const leerDatos = () => fetch('../data/productos.json', { cache: 'no-cache' }).then((r) => {
     if (!r.ok) throw new Error(r.status);
     return r.json();
@@ -196,7 +188,7 @@
     if (document.hidden || Date.now() - ultima < 59000) return;
     ultima = Date.now();
     try {
-      const datos = await leerDatos(); // el servidor responde 304 si nada cambió
+      const datos = await leerDatos();
       for (const p of datos.productos) {
         const guardado = porId.get(p.id);
         if (!guardado || guardado.stock === p.stock) continue;
@@ -204,7 +196,7 @@
         tarjetas.get(p.id).querySelector('.ma-stock').textContent = `${p.stock} en stock`;
       }
       horaActual();
-    } catch { /* sin conexión: se conserva el último dato */ }
+    } catch {  }
   }
 
   leerDatos().then((datos) => {
