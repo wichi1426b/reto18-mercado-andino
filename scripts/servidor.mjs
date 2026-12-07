@@ -1,5 +1,3 @@
-// Servidor local sin dependencias: funciona sin internet y aplica los mismos
-// encabezados de cache que vercel.json, además de compresión y ETag.
 import { createServer } from 'node:http';
 import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';

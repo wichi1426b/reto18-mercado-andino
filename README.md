@@ -20,9 +20,11 @@ Las dos tiendas tienen: banner con carrusel, 24 productos, buscador, filtro por 
 Requisito: [Node.js](https://nodejs.org) 20 o superior.
 
 ```powershell
-npm install     # una sola vez, con internet
-npm start       # abre http://localhost:3000
+npm install
+npm start
 ```
+
+`npm install` se ejecuta una sola vez, con internet. Después, `npm start` abre el sitio en http://localhost:3000
 
 `npm start` no usa ninguna librería: funciona sin internet y sin `node_modules`. Aplica los mismos encabezados de caché que el sitio publicado.
 

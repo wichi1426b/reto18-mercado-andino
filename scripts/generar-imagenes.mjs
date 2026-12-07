@@ -1,6 +1,3 @@
-// Toma las fotos originales (pesada/img) y genera las versiones optimizadas
-// en AVIF y WebP, con varios anchos para srcset. El resultado se guarda en el
-// repositorio: el sitio publicado no necesita ningún paso de compilación.
 import sharp from 'sharp';
 import { readdirSync, mkdirSync, statSync, existsSync } from 'node:fs';
 import path from 'node:path';

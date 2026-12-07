@@ -1,4 +1,3 @@
-# Equivalente de vercel.json para Netlify
 /pesada/*
   Cache-Control: no-store
 

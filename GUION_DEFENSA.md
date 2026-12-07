@@ -42,24 +42,27 @@
 
 ### Tres cambios en código, por si pide verlo
 
+**Foto en la pesada** (`pesada/js/app.js`):
 ```html
-<!-- FOTO · pesada (pesada/js/app.js) -->
 <img src="img/aguayo.jpg">
-
-<!-- FOTO · optimizada (optimizada/src/app.js), resumido -->
+```
+**Foto en la optimizada** (`optimizada/src/app.js`, resumido):
+```html
 <img srcset="aguayo-320.webp 320w, aguayo-480.webp 480w, aguayo-720.webp 720w"
      loading="lazy" width="480" height="360">
 ```
 `srcset` = «tengo estos tamaños, elige el que te sirve». `lazy` = «no la bajes hasta que se vea».
 
+**Stock.** La primera línea es de la pesada; la segunda, de la optimizada, que además no consulta si la pestaña está oculta:
 ```js
-setInterval(actualizarStock, 2000);   // pesada
-setInterval(actualizarStock, 60000);  // optimizada (y no consulta si la pestaña está oculta)
+setInterval(actualizarStock, 2000);
+setInterval(actualizarStock, 60000);
 ```
 
+**Caché** (`vercel.json`). Primero la pesada, después la optimizada:
 ```
-Cache-Control: no-store                              ← pesada    (vercel.json)
-Cache-Control: public, max-age=31536000, immutable   ← optimizada
+Cache-Control: no-store
+Cache-Control: public, max-age=31536000, immutable
 ```
 
 ---

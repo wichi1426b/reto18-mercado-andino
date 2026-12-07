@@ -1,6 +1,3 @@
-// Ejecuta Lighthouse (perfil móvil) en ambas versiones y guarda los informes HTML.
-//   npm run lighthouse
-//   npm run lighthouse -- --url https://...
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -40,8 +37,8 @@ for (const version of ['pesada', 'optimizada']) {
     };
     console.log(`  rendimiento: ${resumen[version].puntaje}/100`);
   } finally {
-    try { await chrome.kill(); } catch { /* Windows a veces tarda en soltar el perfil */ }
-    try { rmSync(perfil, { recursive: true, force: true }); } catch { /* se borra luego */ }
+    try { await chrome.kill(); } catch {  }
+    try { rmSync(perfil, { recursive: true, force: true }); } catch {  }
   }
 }
 sitio.cerrar();

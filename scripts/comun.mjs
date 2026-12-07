@@ -1,4 +1,3 @@
-// Utilidades compartidas por las pruebas y las mediciones.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -14,7 +13,6 @@ export const argumento = (nombre) => {
   return process.argv.find((a) => a.startsWith(`${nombre}=`))?.slice(nombre.length + 1);
 };
 
-// Usa el Google Chrome instalado; si no está, el Chromium de Playwright.
 export async function abrirNavegador(opciones = {}) {
   try {
     return await chromium.launch({ channel: 'chrome', ...opciones });
@@ -23,7 +21,6 @@ export async function abrirNavegador(opciones = {}) {
   }
 }
 
-// Con --url mide el sitio publicado; sin ella levanta el servidor local.
 export async function prepararSitio(url) {
   if (url) return { base: url.replace(/\/+$/, ''), cerrar: () => {}, local: false };
   const servidor = await iniciarServidor(0);
@@ -34,8 +31,6 @@ export async function prepararSitio(url) {
   };
 }
 
-// En Windows impide que la PC se suspenda mientras se mide (arruinaría los tiempos).
-// El permiso se libera solo cuando termina este programa.
 export function evitarSuspension() {
   if (process.platform !== 'win32') return;
   const orden = `Add-Type -Name P -Namespace W -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'; ` +

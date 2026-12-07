@@ -1,5 +1,3 @@
-// Mercado Andino — versión PESADA.
-// Hace lo mismo que la optimizada, con malas prácticas habituales en webs reales.
 $(function () {
   var CLAVE = 'carrito_pesada';
   var productos = [];
@@ -13,12 +11,10 @@ $(function () {
   function normalizar(t) { return _.deburr(t).toLowerCase().trim(); }
   function buscarProducto(id) { return _.find(productos, { id: id }); }
 
-  // Mala práctica: se descargan TODOS los datos, sin caché y con la hora en la URL.
   function leerDatos() {
     return $.ajax({ url: '../data/productos.json', dataType: 'json', cache: false });
   }
 
-  // Mala práctica: borra y vuelve a crear la cuadrícula completa cada vez.
   function pintarGrid() {
     var texto = normalizar($('#buscar').val());
     var categoria = $('#categoria').val();
@@ -48,7 +44,6 @@ $(function () {
       );
     });
 
-    // Mala práctica: un listener por cada elemento, creado de nuevo en cada pintado.
     $('.ma-agregar').on('click', function () {
       agregar(Number($(this).closest('.ma-card').data('id')));
     });
@@ -110,7 +105,6 @@ $(function () {
     saltoContador();
   }
 
-  // Mala práctica: animaciones con JavaScript en vez de CSS.
   var relojSalto = null;
   function saltoContador() {
     var inicio = Date.now();
@@ -145,11 +139,9 @@ $(function () {
   $(document).on('keydown', function (e) { if (e.key === 'Escape') abrirCarrito(false); });
   $('#detalle-agregar').on('click', function () { agregar(detalleId); });
 
-  // Mala práctica: repinta todo en CADA tecla.
   $('#buscar').on('input', pintarGrid);
   $('#categoria, #orden').on('change', pintarGrid);
 
-  // Mala práctica: scroll sin limitar, leyendo posiciones de todas las tarjetas.
   $(window).on('scroll', function () {
     var max = $(document).height() - $(window).height();
     var y = $(window).scrollTop();
@@ -161,7 +153,6 @@ $(function () {
     });
   });
 
-  // Mala práctica: recalcular alturas con JavaScript en cada evento resize.
   function igualarAlturas() {
     var titulos = $('.ma-card-nombre');
     titulos.css('min-height', '');
@@ -172,7 +163,6 @@ $(function () {
 
   function horaActual() { $('#hora').text(moment().format('HH:mm:ss')); }
 
-  // Mala práctica: pregunta por el stock cada 2 segundos, aunque nadie esté mirando.
   function actualizarStock() {
     leerDatos().done(function (datos) {
       _.forEach(datos.productos, function (p) {
@@ -192,7 +182,6 @@ $(function () {
     setInterval(actualizarStock, 2000);
   }).fail(function () { $('#resultados').text('No se pudieron cargar los productos.'); });
 
-  // Mala práctica: descarga por adelantado todas las variantes de fuente.
   ['Inter', 'Roboto', 'Open Sans', 'Lato'].forEach(function (familia) {
     [300, 400, 500, 600, 700, 800, 900].forEach(function (peso) {
       document.fonts.load(peso + ' 16px "' + familia + '"');

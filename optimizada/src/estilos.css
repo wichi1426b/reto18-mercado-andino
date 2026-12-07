@@ -1,4 +1,3 @@
-
 *, *::before, *::after { box-sizing: border-box; }
 :root { --vino: #8c2f39; --vino-osc: #6d222b; --crema: #fbf7f0; --tinta: #2b2320; --gris: #6f6560; --borde: #e8dfd3; --oro: #f2b441; }
 html { scroll-behavior: smooth; }

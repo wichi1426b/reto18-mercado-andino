@@ -1,4 +1,3 @@
-// Genera resultados/RESULTADOS.md a partir de resultados.json y lighthouse.json.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { RAIZ } from './comun.mjs';

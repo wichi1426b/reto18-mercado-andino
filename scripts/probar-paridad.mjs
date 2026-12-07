@@ -1,7 +1,3 @@
-// Ejecuta los MISMOS pasos en las dos versiones y comprueba que el resultado es idéntico.
-// Uso:  npm test                       (servidor local automático)
-//       npm test -- --url https://...  (sitio publicado)
-//       npm test -- --ver              (mostrando el navegador, ideal para la defensa)
 import { isDeepStrictEqual } from 'node:util';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -33,7 +29,6 @@ async function estadoCarrito(p) {
   };
 }
 
-// Cada paso devuelve lo que se ve en pantalla. "esperado" verifica que además sea correcto.
 const PASOS = [
   ['Carga inicial: 24 productos con foto, categoría, precio y stock', async (p) => ({
     ...(await estadoGrid(p)),

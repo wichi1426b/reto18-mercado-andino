@@ -1,5 +1,3 @@
-// Genera optimizada/index.html y optimizada/app.min.js a partir de optimizada/src:
-// CSS minificado en línea, JS minificado e iconos SVG (solo los que se usan).
 import { transform } from 'esbuild';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -27,8 +25,8 @@ const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">${s
 const version = createHash('sha1').update(js.code).digest('hex').slice(0, 8);
 const html = leer('optimizada/src/index.html')
   .replace(/\n\s+/g, '\n')
-  .replace('/*CSS*/', () => css.code.trim())
-  .replace('<!--ICONOS-->', () => sprite)
+  .replace('%ESTILOS%', () => css.code.trim())
+  .replace('%ICONOS%', () => sprite)
   .replace('VERSION', version);
 
 writeFileSync(path.join(RAIZ, 'optimizada/index.html'), html);

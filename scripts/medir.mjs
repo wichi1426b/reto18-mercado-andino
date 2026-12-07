@@ -1,9 +1,3 @@
-// Mediciones reales con Playwright + Chrome DevTools Protocol.
-//   npm run medir                         3 corridas con 3G lenta y CPU 4x (tarda ~1 hora por la versión pesada)
-//   npm run medir:rapido                  1 corrida sin limitar la red (~2 minutos, para la demo en vivo)
-//   npm run medir -- --url https://...    mide el sitio publicado
-//   npm run medir -- --corridas 1 --solo optimizada
-//   npm run medir -- --continuar          retoma una medición interrumpida
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { RAIZ, abrirNavegador, prepararSitio, argumento, tiene, evitarSuspension } from './comun.mjs';
@@ -23,7 +17,6 @@ const TIEMPO_MAXIMO = 60 * 60 * 1000;
 const reloj = () => new Date().toLocaleTimeString('es-BO', { hour12: false });
 const avisar = (m) => console.log(`  [${reloj()}] ${m}`);
 
-// Registra todas las descargas según el protocolo de DevTools.
 function registrarRed(cdp) {
   const peticiones = new Map();
   cdp.on('Network.requestWillBeSent', (e) => {
@@ -72,7 +65,6 @@ async function esperarRed(pagina, red) {
   }
 }
 
-// 30 segundos de uso real: buscar, filtrar, ordenar, usar el carrito y mirar.
 async function usar(pagina) {
   const fin = Date.now() + 30000;
   await pagina.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
@@ -111,7 +103,6 @@ async function medirUna(navegador, url) {
   await cdp.send('Network.emulateNetworkConditions', rapido ? SIN_LIMITE : RED_3G);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
 
-  // 1) Primera carga
   await pagina.goto(url, { waitUntil: 'load', timeout: TIEMPO_MAXIMO });
   await pagina.waitForTimeout(1000);
   const carga = red.foto();
@@ -122,13 +113,11 @@ async function medirUna(navegador, url) {
   }));
   avisar(`cargó en ${(tiempos.tiempoCarga / 1000).toFixed(1)} s (${(carga.bytes / 1048576).toFixed(2)} MB)`);
 
-  // 2) Recorrer toda la página (dispara las imágenes diferidas)
   await pagina.waitForSelector('.ma-card');
   await recorrer(pagina);
   await esperarRed(pagina, red);
-  const tiempoCompleto = (await pagina.evaluate(() => performance.now())) - 2100; // menos la espera de confirmación
+  const tiempoCompleto = (await pagina.evaluate(() => performance.now())) - 2100;
 
-  // 3) 30 segundos de uso
   const antesRed = red.foto();
   const antesCpu = await metricas(cdp);
   await usar(pagina);
@@ -137,7 +126,6 @@ async function medirUna(navegador, url) {
   const tbt = await pagina.evaluate(() => window.__m.tbt);
   avisar('terminaron los 30 s de uso');
 
-  // 4) Segunda visita (aquí solo importan los datos, así que sin limitar la red)
   await pagina.goto('about:blank');
   await cdp.send('Network.emulateNetworkConditions', SIN_LIMITE);
   red.vaciar();
@@ -167,7 +155,6 @@ async function medirUna(navegador, url) {
     memoria: despuesCpu.JSHeapUsedSize,
     bytesSegundaVisita: segunda.bytes,
     peticionesSegundaVisita: segunda.descargadas,
-    // Sustainable Web Design v4: 0,3 kWh/GB (GB = 10^9) × 494 gCO2e/kWh
     co2: (despuesRed.bytes / 1e9) * 0.3 * 494,
   };
 }
@@ -180,7 +167,6 @@ const navegador = await abrirNavegador();
 console.log(`\nMidiendo ${sitio.base}  ·  ${rapido ? 'sin limitar la red (modo rápido)' : '3G lenta'} · CPU ${CPU}x · ${corridas} corrida(s)`);
 if (!rapido && VERSIONES.includes('pesada')) console.log('La versión pesada tarda cerca de 16 minutos por corrida en 3G lenta. Eso es parte del resultado.');
 
-// Cada corrida se guarda apenas termina, para no perderla si algo se interrumpe.
 const PARCIAL = path.join(RAIZ, 'resultados', 'parcial.json');
 mkdirSync(path.join(RAIZ, 'resultados'), { recursive: true });
 const hechas = tiene('--continuar') && existsSync(PARCIAL) ? JSON.parse(readFileSync(PARCIAL, 'utf8')) : {};
@@ -220,7 +206,6 @@ if (!solo) {
 }
 
 mkdirSync(path.join(RAIZ, 'resultados'), { recursive: true });
-// El modo rápido y las mediciones parciales no reemplazan la medición oficial.
 const archivo = rapido || solo ? 'resultados-rapido.json' : 'resultados.json';
 writeFileSync(path.join(RAIZ, 'resultados', archivo), JSON.stringify(salida, null, 2));
 if (archivo === 'resultados.json') {

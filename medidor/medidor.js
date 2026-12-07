@@ -1,20 +1,18 @@
-// Medidor en vivo: el MISMO archivo en la versión pesada y en la optimizada.
-// Usa solo APIs del navegador. Se desactiva con ?medidor=0 en la dirección.
 (() => {
   if (new URLSearchParams(location.search).get('medidor') === '0') return;
   const version = location.pathname.includes('/pesada') ? 'pesada' : 'optimizada';
 
   const datos = { bytes: 0, peticiones: 0, carga: null, lcp: null, bloqueado: 0, tareas: 0, memoria: null };
-  const historial = []; // [momento, bytes] para calcular lo gastado en los últimos 10 s
+  const historial = [];
 
   const observar = (tipo, alRecibir) => {
     try {
       new PerformanceObserver((lista) => lista.getEntries().forEach(alRecibir))
         .observe({ type: tipo, buffered: true });
-    } catch { /* este navegador no soporta ese tipo de medición */ }
+    } catch {  }
   };
   const sumar = (e) => {
-    datos.bytes += e.transferSize || 0; // 0 = vino de la caché
+    datos.bytes += e.transferSize || 0;
     datos.peticiones += 1;
     historial.push([performance.now(), e.transferSize || 0]);
   };
@@ -81,7 +79,7 @@
         localStorage.setItem(`medicion_${version}`, JSON.stringify({
           ...datos, segundos: Math.round((Date.now() - inicio) / 1000), fecha: new Date().toISOString(),
         }));
-      } catch { /* almacenamiento lleno o bloqueado */ }
+      } catch {  }
     }
     pintar();
     setInterval(pintar, 1000);
