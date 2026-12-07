@@ -1,5 +1,6 @@
 node_modules/
 resultados/resultados-rapido.json
+resultados/parcial.json
 .vercel/
 .netlify/
 *.log

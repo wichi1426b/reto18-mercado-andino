@@ -3,9 +3,10 @@
 //   npm run medir:rapido                  1 corrida sin limitar la red (~2 minutos, para la demo en vivo)
 //   npm run medir -- --url https://...    mide el sitio publicado
 //   npm run medir -- --corridas 1 --solo optimizada
-import { mkdirSync, writeFileSync } from 'node:fs';
+//   npm run medir -- --continuar          retoma una medición interrumpida
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { RAIZ, abrirNavegador, prepararSitio, argumento, tiene } from './comun.mjs';
+import { RAIZ, abrirNavegador, prepararSitio, argumento, tiene, evitarSuspension } from './comun.mjs';
 import { FILAS, ahorro, generarInforme } from './informe.mjs';
 
 const rapido = tiene('--rapido');
@@ -17,7 +18,7 @@ const RED_3G = { offline: false, latency: 400, downloadThroughput: 400_000 / 8, 
 const SIN_LIMITE = { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
 const CPU = 4;
 const PANTALLA = { width: 360, height: 780 };
-const TIEMPO_MAXIMO = 30 * 60 * 1000;
+const TIEMPO_MAXIMO = 60 * 60 * 1000;
 
 const reloj = () => new Date().toLocaleTimeString('es-BO', { hour12: false });
 const avisar = (m) => console.log(`  [${reloj()}] ${m}`);
@@ -179,12 +180,20 @@ const navegador = await abrirNavegador();
 console.log(`\nMidiendo ${sitio.base}  ·  ${rapido ? 'sin limitar la red (modo rápido)' : '3G lenta'} · CPU ${CPU}x · ${corridas} corrida(s)`);
 if (!rapido && VERSIONES.includes('pesada')) console.log('La versión pesada tarda cerca de 16 minutos por corrida en 3G lenta. Eso es parte del resultado.');
 
+// Cada corrida se guarda apenas termina, para no perderla si algo se interrumpe.
+const PARCIAL = path.join(RAIZ, 'resultados', 'parcial.json');
+mkdirSync(path.join(RAIZ, 'resultados'), { recursive: true });
+const hechas = tiene('--continuar') && existsSync(PARCIAL) ? JSON.parse(readFileSync(PARCIAL, 'utf8')) : {};
+evitarSuspension();
+
 const versiones = {};
 for (const version of VERSIONES) {
-  const lista = [];
-  for (let i = 1; i <= corridas; i++) {
+  const lista = hechas[version] ?? [];
+  hechas[version] = lista;
+  for (let i = lista.length + 1; i <= corridas; i++) {
     console.log(`\n${version} — corrida ${i}/${corridas}`);
     lista.push(await medirUna(navegador, `${sitio.base}/${version}/?medidor=0`));
+    if (!rapido) writeFileSync(PARCIAL, JSON.stringify(hechas));
   }
   versiones[version] = { promedio: promediar(lista), corridas: lista };
 }
@@ -214,5 +223,8 @@ mkdirSync(path.join(RAIZ, 'resultados'), { recursive: true });
 // El modo rápido y las mediciones parciales no reemplazan la medición oficial.
 const archivo = rapido || solo ? 'resultados-rapido.json' : 'resultados.json';
 writeFileSync(path.join(RAIZ, 'resultados', archivo), JSON.stringify(salida, null, 2));
-if (archivo === 'resultados.json') generarInforme();
+if (archivo === 'resultados.json') {
+  rmSync(PARCIAL, { force: true });
+  generarInforme();
+}
 console.log(`\n✔ Guardado en resultados/${archivo}`);
