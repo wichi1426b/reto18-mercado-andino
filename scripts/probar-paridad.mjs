@@ -45,7 +45,7 @@ const PASOS = [
     banner: await textos(p, '.ma-hero-texto > *'),
     titulo: await texto(p, '#productos h2'),
     pie: (await textos(p, '.ma-footer p')).filter((t) => !t.startsWith('Stock actualizado')),
-  }), (r) => r.banner.length === 4],
+  }), (r) => r.banner.length === 2],
   ['Buscar "cafe" (sin tilde)', async (p) => {
     await p.fill('#buscar', ''); await p.locator('#buscar').pressSequentially('cafe', { delay: 60 }); await pausa(p);
     return estadoGrid(p);

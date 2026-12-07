@@ -13,7 +13,7 @@ const css = await transform(leer('optimizada/src/estilos.css') + leer('optimizad
 const js = await transform(leer('optimizada/src/app.js'), { loader: 'js', minify: true, charset: 'utf8' });
 
 const ICONOS = {
-  solid: ['cart-shopping', 'magnifying-glass', 'plus', 'minus', 'trash', 'xmark', 'truck-fast'],
+  solid: ['cart-shopping', 'magnifying-glass', 'plus', 'minus', 'trash', 'xmark'],
   brands: ['whatsapp', 'facebook', 'instagram'],
 };
 const simbolos = Object.entries(ICONOS).flatMap(([estilo, nombres]) => nombres.map((n) => {

@@ -121,12 +121,6 @@ $(function () {
       if (t === 1) clearInterval(relojSalto);
     }, 16);
   }
-  setInterval(function () {
-    var etiqueta = $('#etiqueta');
-    var ancho = etiqueta.outerWidth(); // obliga a recalcular el diseño en cada paso
-    var escala = 1 + 0.06 * Math.pow(Math.sin(Math.PI * (Date.now() % 1800) / 1800), 2);
-    if (ancho > 0) etiqueta.css('transform', 'scale(' + escala + ')');
-  }, 16);
 
   function abrirCarrito(abrir) {
     $('#carrito').toggleClass('abierto', abrir);

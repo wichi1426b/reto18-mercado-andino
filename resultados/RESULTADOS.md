@@ -32,9 +32,9 @@ La batería no se puede medir desde el navegador: el tiempo de CPU y los datos d
 
 | Métrica | Pesada | Optimizada |
 |---|---:|---:|
-| Puntaje de rendimiento | 64 / 100 | 100 / 100 |
-| LCP | 38.07 s | 1.59 s |
-| Total Blocking Time | 54 ms | 2 ms |
-| Peso total | 47.50 MB | 365.3 KB |
+| Puntaje de rendimiento | 61 / 100 | 100 / 100 |
+| LCP | 25.49 s | 1.52 s |
+| Total Blocking Time | 143 ms | 21 ms |
+| Peso total | 47.50 MB | 365.0 KB |
 
 Informes completos: `lighthouse-pesada.html` y `lighthouse-optimizada.html`.
