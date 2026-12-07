@@ -32,7 +32,7 @@ for (const nombre of readdirSync(ORIGEN).filter((f) => f.endsWith('.jpg'))) {
       bytesDestino += statSync(salida).size;
     }
   }
-  console.log('✔', base);
+  console.log('Listo:', base);
 }
 
 console.log(`\nOriginales: ${(bytesOrigen / 1e6).toFixed(1)} MB`);

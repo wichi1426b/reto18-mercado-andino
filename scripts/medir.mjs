@@ -227,4 +227,4 @@ if (archivo === 'resultados.json') {
   rmSync(PARCIAL, { force: true });
   generarInforme();
 }
-console.log(`\n✔ Guardado en resultados/${archivo}`);
+console.log(`\nOK: Guardado en resultados/${archivo}`);

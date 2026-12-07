@@ -149,23 +149,23 @@ const filas = PASOS.map(([nombre, , esperado], i) => {
   const bien = igual && correcto;
   if (!bien) {
     fallos++;
-    console.log(`\n✘ ${nombre}\n  pesada:     ${JSON.stringify(a)}\n  optimizada: ${JSON.stringify(b)}`);
+    console.log(`\nFALLA: ${nombre}\n  pesada:     ${JSON.stringify(a)}\n  optimizada: ${JSON.stringify(b)}`);
   }
   return { nombre, bien };
 });
 
 console.log('\n\nPARIDAD pesada vs optimizada\n');
-filas.forEach((f, i) => console.log(`  ${f.bien ? '✔' : '✘'} ${String(i + 1).padStart(2)}. ${f.nombre}`));
+filas.forEach((f, i) => console.log(`  ${f.bien ? 'OK   ' : 'FALLA'} ${String(i + 1).padStart(2)}. ${f.nombre}`));
 for (const v of VERSIONES) {
   if (errores[v].length) { fallos++; console.log(`\nErrores de consola en ${v}:\n  ${errores[v].join('\n  ')}`); }
 }
-console.log(fallos ? `\n✘ ${fallos} problema(s)` : `\n✔ ${filas.length}/${filas.length} pasos idénticos y correctos, sin errores de consola.`);
+console.log(fallos ? `\nFALLA: ${fallos} problema(s)` : `\nOK: ${filas.length}/${filas.length} pasos idénticos y correctos, sin errores de consola.`);
 
 writeFileSync(path.join(RAIZ, 'resultados', 'PARIDAD.md'), [
   '# Prueba de paridad: pesada vs optimizada', '',
   `Fecha: ${new Date().toLocaleString('es-BO')}`, '',
   '| # | Paso (ejecutado en ambas versiones) | Resultado idéntico |', '|---|---|---|',
-  ...filas.map((f, i) => `| ${i + 1} | ${f.nombre} | ${f.bien ? '✔ Sí' : '✘ NO'} |`), '',
+  ...filas.map((f, i) => `| ${i + 1} | ${f.nombre} | ${f.bien ? 'Sí' : 'NO'} |`), '',
 ].join('\n'));
 
 process.exit(fallos ? 1 : 0);

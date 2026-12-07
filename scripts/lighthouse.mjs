@@ -47,5 +47,5 @@ for (const version of ['pesada', 'optimizada']) {
 sitio.cerrar();
 writeFileSync(path.join(SALIDA, 'lighthouse.json'), JSON.stringify(resumen, null, 2));
 generarInforme();
-console.log('✔ Informes en resultados/lighthouse-pesada.html y lighthouse-optimizada.html');
+console.log('Informes en resultados/lighthouse-pesada.html y lighthouse-optimizada.html');
 process.exit(0);

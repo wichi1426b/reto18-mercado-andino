@@ -33,4 +33,4 @@ const html = leer('optimizada/src/index.html')
 
 writeFileSync(path.join(RAIZ, 'optimizada/index.html'), html);
 writeFileSync(path.join(RAIZ, 'optimizada/app.min.js'), js.code);
-console.log(`✔ optimizada/index.html (${(html.length / 1024).toFixed(1)} KB) y app.min.js (${(js.code.length / 1024).toFixed(1)} KB)`);
+console.log(`Listo: optimizada/index.html (${(html.length / 1024).toFixed(1)} KB) y app.min.js (${(js.code.length / 1024).toFixed(1)} KB)`);

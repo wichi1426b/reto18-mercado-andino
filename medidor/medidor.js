@@ -51,7 +51,7 @@
         <tr><td>Memoria JS</td><td id="memoria"></td></tr>
       </table>
     </div>
-    <button class="abrir" hidden>📊 Medidor</button>`;
+    <button class="abrir" hidden>Medidor</button>`;
     const $ = (s) => raiz.querySelector(s);
     const mostrar = (si) => {
       $('.panel').hidden = !si;
