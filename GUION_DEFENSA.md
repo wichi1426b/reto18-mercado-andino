@@ -1,147 +1,231 @@
-# Guion de defensa — Reto 18 (5 a 7 minutos)
+# Guion de defensa — Reto 18
 
-## Antes de entrar al aula (10 minutos)
+**Si tienes poco tiempo, estudia las secciones 1, 2 y 7.**
 
-- [ ] Laptop cargada y **suspensión desactivada**.
-- [ ] Abrir la carpeta del proyecto en VS Code y una terminal: `npm start` (déjala abierta).
-- [ ] En Chrome, abrir estas pestañas: `http://localhost:3000/`, la URL publicada y los dos informes de Lighthouse.
-- [ ] En la portada, pulsar **Borrar** en «Tus mediciones en vivo».
-- [ ] Probar una vez `npm test` (debe terminar en **13/13**).
-- [ ] Zoom del navegador y de la terminal grande, para que se vea desde atrás.
+---
 
-> **Cuidado con los datos móviles:** cada carga de la versión pesada descarga unos **48 MB**. Si usas tu celular como internet, haz la demo en `localhost` (la limitación de red de DevTools funciona igual) y muestra la URL publicada solo en la versión optimizada.
+## 1. Lo esencial (apréndelo de memoria)
 
-## Cifras para memorizar (medición oficial: 3G lenta, CPU 4×, promedio de 3 corridas)
+> «Me pidieron demostrar que una aplicación puede hacer **lo mismo** gastando mucho menos datos y batería. Hice una tienda, *Mercado Andino*, **dos veces**. En las dos puedes buscar, filtrar, ordenar, ver detalles y usar el carrito. La **pesada** envía fotos gigantes, librerías completas y consulta el servidor cada 2 segundos. La **optimizada** envía solo lo necesario, cuando se necesita, y lo guarda para no pedirlo otra vez. Lo medí: **99 % menos datos**».
 
-| | Pesada | Optimizada |
-|---|---:|---:|
-| Datos de una visita | 46,5 MB | 427 KB (**99 % menos**) |
-| Tener todas las fotos | 16 minutos | 10 segundos |
-| CPU en 30 s de uso | 15,9 s | 2 s (**88 % menos**) |
-| Peticiones | 549 | 29 |
-| Segunda visita | 47,5 MB | 0,7 KB |
-| Lighthouse | 64 / 100 | 100 / 100 |
+### Tus cifras (3G lenta, procesador 4 veces más lento, promedio de 3 corridas)
 
-## Demo paso a paso
+| | Pesada | Optimizada | Ahorro |
+|---|---:|---:|---:|
+| Datos de una visita | 43,7 MB | 450 KB | **99 %** |
+| Tener todas las fotos | 15 minutos | 11 segundos | **99 %** |
+| Procesador en 30 s de uso | 4,6 s | 1,6 s | **66 %** |
+| Peticiones al servidor | 518 | 29 | **94 %** |
+| Segunda visita | 47,5 MB | 0,7 KB | **100 %** |
+| Lighthouse (nota de Google) | 61 / 100 | 100 / 100 | |
 
-### 1. El problema (40 s) — portada
-«El cliente dice que las páginas actuales consumen demasiados datos y batería. Para demostrar la solución construí **la misma tienda dos veces**: mismos productos, diseño y funciones. Lo único distinto es cómo está construida.»
+---
 
-### 2. Preparar DevTools (30 s)
-1. Abrir `…/pesada/` en una pestaña nueva.
-2. `F12` → pestaña **Network** (Red).
-3. Marcar **Disable cache**.
-4. En el selector de red (dice *No throttling*) elegir **3G** (en versiones antiguas: *Slow 3G*).
-5. Recargar con `Ctrl + R`.
+## 2. En qué se diferencian
 
-### 3. Versión pesada (1 min)
-- Señalar cómo la página queda en blanco y las fotos aparecen de a poco.
-- Señalar la barra inferior de Network: peticiones y MB que **siguen subiendo**.
-- Señalar `productos.json` repitiéndose **cada 2 segundos** y el medidor flotante.
-- «Esto lo paga el usuario con su saldo y su batería.»
+**Hacen lo mismo. Cambia CÓMO lo hacen.** Es como mudarse: puedes llevar la casa entera en un camión o solo lo que vas a usar en una mochila.
 
-**No esperes a que termine**: en 3G lenta tarda unos **16 minutos**. Eso ya es la demostración.
+| Tema | Pesada | Optimizada | Qué ahorra |
+|---|---|---|---|
+| **Fotos** (lo más importante) | La original de 3000 px, aunque se vea chiquita. Aguayo: 1,8 MB | Copia del tamaño justo en AVIF. Aguayo: 18 a 35 KB | Datos |
+| Cuándo bajan las fotos | Todas de golpe | Solo cuando las vas a ver (*lazy loading*) | Datos y tiempo |
+| Librerías | 6 completas | Ninguna | Datos y procesador |
+| Letras | 4 fuentes web, 20 archivos | Las que el equipo ya tiene | Datos |
+| Stock | Pregunta cada **2 s**, siempre | Cada **60 s**, solo si estás mirando | Datos y batería |
+| Buscador | Con cada letra borra y crea los 24 productos | Espera a que termines y solo oculta los que no coinciden | Procesador |
+| Scroll | Revisa las 24 tarjetas en cada movimiento | Un cálculo por cada dibujo de pantalla | Procesador |
+| Animación del contador | JavaScript, paso a paso | CSS (la hace el navegador solo) | Procesador |
+| Archivos | Sin comprimir su código | Minificados (sin espacios ni nombres largos) | Datos |
+| Caché | `no-store`: no guardar nada | Guardar un año | Datos en cada visita |
 
-### 4. Versión optimizada (1 min 30 s)
-- Pestaña nueva → `…/optimizada/` → `F12` → Network → **Disable cache** → **3G** → `Ctrl + R`.
-- Aparece en pocos segundos. Mostrar los KB totales.
-- Hacer scroll: «las fotos se piden **recién cuando se van a ver**» (aparecen en Network).
-- Usar la tienda: buscar `cafe`, filtrar *Textiles*, ordenar por precio, agregar al carrito, cambiar cantidad, abrir el detalle.
-- **Segunda visita:** desmarcar *Disable cache*, poner *No throttling*, recargar dos veces: «casi 0 KB, todo sale de la caché».
+**¿Qué pesa más?** Las **fotos**: son casi todo el peso. Las librerías pesan cerca de 1 MB; su daño principal es que el celular tiene que leer y ejecutar ese código.
 
-### 5. «¿Hacen exactamente lo mismo?» (1 min)
-En una terminal nueva:
+### Tres cambios en código, por si pide verlo
 
-```powershell
-npm test -- --ver
+```html
+<!-- FOTO · pesada (pesada/js/app.js) -->
+<img src="img/aguayo.jpg">
+
+<!-- FOTO · optimizada (optimizada/src/app.js), resumido -->
+<img srcset="aguayo-320.webp 320w, aguayo-480.webp 480w, aguayo-720.webp 720w"
+     loading="lazy" width="480" height="360">
+```
+`srcset` = «tengo estos tamaños, elige el que te sirve». `lazy` = «no la bajes hasta que se vea».
+
+```js
+setInterval(actualizarStock, 2000);   // pesada
+setInterval(actualizarStock, 60000);  // optimizada (y no consulta si la pestaña está oculta)
 ```
 
-«Un robot ejecuta los mismos 13 pasos en las dos y compara lo que se ve en pantalla.» Mostrar el **13/13**.
+```
+Cache-Control: no-store                              ← pesada    (vercel.json)
+Cache-Control: public, max-age=31536000, immutable   ← optimizada
+```
 
-### 6. Las mediciones (1 min 30 s) — portada
-- Las tres cifras grandes, los gráficos y la tabla.
-- «Las medí con Playwright y el protocolo de DevTools, simulando un celular económico: 3G lenta y CPU 4 veces más lenta, 3 corridas y promedio.»
-- Abrir el informe de **Lighthouse** de cada una.
-- Cerrar con la batería: «El navegador no deja medir batería; uso tiempo de CPU y datos de red, que son lo que la consume.»
+---
 
-### 7. Cierre (20 s)
-«Misma aplicación, alrededor de 99 % menos datos, mucho menos procesador, y con presupuesto cero. Está publicada y también funciona sin internet.»
+## 3. Herramientas, servicios y librerías
 
-## Cada optimización y por qué ahorra
+### Con qué está hecha la tienda
+**HTML, CSS y JavaScript.** Sin base de datos y sin servidor propio: los productos están en un archivo, `data/productos.json`, que usan las dos versiones.
 
-| Optimización | Por qué ahorra | Dónde mostrarlo |
+### Librerías de la versión pesada (a propósito)
+
+| Librería | Para qué sirve | Para qué la usa la tienda | Peso del archivo | La optimizada usa en su lugar |
+|---|---|---|---|---|
+| Bootstrap 5.3 | Diseños y componentes | Solo el carrusel y la ventana de detalle | 477 KB | `<dialog>` y CSS propio |
+| jQuery 4.1 | Manejar la página más fácil | Buscar elementos y eventos | 253 KB | JavaScript normal |
+| Lodash 4 | Utilidades para listas | Filtrar, ordenar y sumar | 533 KB | `filter`, `sort`, `reduce` |
+| Moment 2 | Fechas y horas | Casi nada (una hora que ya no se muestra) | 638 KB | Funciones del navegador |
+| Font Awesome 7 | Miles de iconos | Unos 10 iconos | 380 KB | Esos iconos como SVG |
+| Animate.css 4 | Animaciones listas | Una sola | 93 KB | 3 líneas de CSS |
+
+*(Peso sin comprimir. Al viajar por internet se comprimen y pesan menos.)*
+
+**¿Por qué las usé?** «Porque así se hacen muchas webs reales: se agrega una librería completa para usar una pequeña parte. No son malas librerías; el problema es cargar todo para usar poco».
+
+**La optimizada** no usa ninguna. Todo su código propio pesa unos **22 KB** (7 KB comprimido).
+
+### Herramientas para construir y medir (todas gratuitas)
+
+| Herramienta | Para qué la usé |
+|---|---|
+| Visual Studio Code | Escribir el código |
+| Claude (asistente de IA) | Ayuda para programar |
+| Node.js y npm | Ejecutar los programas y el servidor local |
+| **sharp** | Crear las fotos pequeñas en AVIF y WebP a partir de las originales |
+| **esbuild** | Minificar el CSS y el JavaScript |
+| **Playwright** | Un robot que maneja Chrome: prueba y mide |
+| **Lighthouse** | Auditoría de Google que pone nota de 0 a 100 |
+| Chrome DevTools | Ver las descargas y simular la red 3G |
+| Git y GitHub | Guardar el código y su historial |
+| **Vercel** | Publicar la web en internet (plan gratuito) |
+| Wikimedia Commons | Fotos de licencia libre (se bajaron una vez) |
+
+**No usa APIs externas, mapas ni bases de datos.** Por eso funciona sin internet en local.
+
+---
+
+## 4. El panel chiquito (medidor): de dónde saca los datos
+
+Está en `medidor/medidor.js` y es **el mismo archivo en las dos versiones**.
+
+**No usa ningún servicio ni librería.** El navegador ya anota todo lo que descarga y hace; el panel solo le pregunta.
+
+| Dato del panel | De dónde sale | Qué significa |
 |---|---|---|
-| AVIF/WebP en vez de JPG de 3000 px | Mejor compresión y no se envían píxeles que la pantalla no muestra. **Es el ahorro más grande**: las fotos son casi todo el peso | Network → columna *Size* |
-| `srcset` / `sizes` | El celular baja la foto chica y el monitor la grande | `optimizada/src/app.js`, función `foto` |
-| `width` / `height` | El navegador reserva el espacio; la página no «salta» | Lighthouse → CLS |
-| `loading="lazy"` | Lo que no se ve no se descarga | Hacer scroll con Network abierto |
-| `fetchpriority="high"` en el banner | La imagen principal llega primero (mejor LCP) | `optimizada/src/index.html` |
-| Cero librerías | Menos descarga y, sobre todo, menos código que el procesador debe leer y ejecutar | Comparar archivos `.js` en Network |
-| Iconos SVG en línea (10) | En vez de una fuente completa de miles de iconos | Código fuente de la página |
-| Fuentes del sistema | 0 bytes: ya están en el equipo | Network → filtro *Font* |
-| Animaciones CSS (`transform`, `opacity`) | Las hace el compositor/GPU sin ejecutar JavaScript en cada fotograma | DevTools → Performance |
-| `prefers-reduced-motion` | Respeta a quien pide menos movimiento y ahorra trabajo | `animaciones.css` |
-| Scroll pasivo + `requestAnimationFrame` | Un cálculo por fotograma como máximo y el scroll no se traba | `app.js` |
-| Debounce y delegación de eventos | Filtra al dejar de escribir; un solo *listener* en vez de uno por tarjeta | `app.js` |
-| Stock cada 60 s, solo visible, con ETag | 30 veces menos consultas; si no cambió, el servidor responde **304** sin reenviar datos. La antena descansa | Network |
-| CSS en línea, JS con `defer`, minificado | Pinta antes y pesa menos | `Ctrl + U` |
-| `Cache-Control: immutable` | La segunda visita no vuelve a descargar | Network → *(disk cache)* |
+| Datos transferidos y peticiones | `PerformanceObserver` + *Resource Timing* (`transferSize`) | Cuánto bajó. Si algo vino de la caché cuenta 0 |
+| Últimos 10 s | La misma lista, filtrada por hora | Si sigue gastando sin que hagas nada |
+| Carga completa | *Navigation Timing* (`loadEventEnd`) | Cuándo terminó de cargar |
+| LCP | `largest-contentful-paint` | Cuándo se vio lo más grande de la pantalla |
+| Bloqueo por JS | *Long Tasks* | Tiempo en que la página no podía responder |
+| Memoria JS | `performance.memory` (solo Chrome) | Memoria que usa el código |
 
-## Preguntas probables
+Se actualiza cada segundo. El botón **ocultar** lo esconde.
+
+> «El panel es una vista en vivo. La medición oficial la hago aparte, con el robot, y con el panel apagado para que no influya».
+
+---
+
+## 5. Cómo medí (la respuesta a «¿cómo sé que es cierto?»)
+
+1. El robot (Playwright) abre cada versión como un **celular económico**: pantalla de 360 px, red **3G lenta** (400 kbps) y procesador **4 veces más lento**.
+2. Cuenta los datos con el **protocolo de DevTools** de Chrome (el mismo de F12).
+3. Carga la página, baja hasta el final, la usa 30 segundos y la vuelve a visitar.
+4. Repite **3 veces** y saca el promedio.
+
+**¿Por qué los números cambian entre herramientas?** Cada una simula condiciones distintas. Mi medición usa 3G lenta (400 kbps); Lighthouse simula una red más rápida. Por eso su LCP es menor. En las dos gana la optimizada.
+
+**Batería:** el navegador no deja medirla. Uso lo que la gasta: **procesador** y **datos** (la antena).
+
+**CO₂:** es una **estimación** (modelo *Sustainable Web Design*): GB × 0,3 kWh × 494 g.
+
+---
+
+## 6. La demo en vivo (5 a 7 minutos)
+
+### Antes de entrar
+- [ ] Laptop cargada, cargador a mano y vestimenta formal.
+- [ ] Terminal en VS Code: `npm start` y dejarla abierta.
+- [ ] Pestañas: `http://localhost:3000` y https://reto18-mercado-andino.vercel.app
+- [ ] Probar `npm test` (debe decir **13/13**).
+
+> Cada visita a la pesada baja unos **47 MB**. Con datos de tu celular, usa `localhost` para la pesada.
+
+### Pasos
+
+1. **Presenta (30 s).** Tu nombre, CI, Reto 18 y el problema. La portada no los muestra: **dilos en voz alta**.
+2. **Muestra que son iguales (1 min).** Abre las dos tiendas. Busca `cafe`, agrega al carrito, abre un detalle.
+3. **Pesada con DevTools (1 min).** `F12` → **Network** → marcar **Disable cache** → red **3G** → `Ctrl+R`. Señala los MB subiendo y `productos.json` repitiéndose cada 2 segundos. No esperes: tardaría 15 minutos, y eso es la demostración.
+4. **Optimizada con DevTools (1 min).** Mismos pasos. Aparece en segundos. Haz scroll: las fotos se piden recién al verlas.
+5. **Segunda visita (30 s).** Desmarca *Disable cache*, red *No throttling*, recarga dos veces: casi 0 KB.
+6. **Paridad (1 min).** `npm test -- --ver` → **13/13**.
+7. **Resultados (1 min).** Portada: cifras, gráficos y tabla. Abre los informes Lighthouse:
+   - `http://localhost:3000/resultados/lighthouse-pesada.html`
+   - `http://localhost:3000/resultados/lighthouse-optimizada.html`
+8. **Cierre (20 s).** «La misma aplicación, 99 % menos datos y menos trabajo para el procesador. Eso es menos gasto de saldo y de batería para el usuario».
+
+---
+
+## 7. Preguntas probables
+
+**¿Qué hiciste para que sea más rápida?**
+«No le agregué nada: le quité peso y trabajo innecesario. Fotos del tamaño justo, sin librerías, pocas consultas y caché».
 
 **¿No hiciste la pesada mala a propósito?**
-Son prácticas comunes: subir la foto tal como sale de la cámara, incluir Bootstrap y jQuery completos, consultar el servidor a cada rato. No hay bucles inútiles ni archivos de relleno.
+«Usa errores comunes y reales: subir la foto tal como sale de la cámara, cargar librerías completas y consultar el servidor a cada rato. No tiene bucles inútiles ni archivos de relleno».
 
-**¿Cómo sé que los números son reales?**
-Se pueden repetir ahora: `npm run medir:rapido`. Cada corrida está guardada en `resultados/resultados.json`.
+**¿Cómo sé que hacen lo mismo?**
+«El robot ejecuta 13 pasos en las dos y compara lo que se ve. Puedo correrlo ahora».
 
-**¿Por qué no mediste la batería?**
-El navegador no ofrece esa medición. El consumo viene sobre todo del procesador, la pantalla y la radio. La pantalla es igual en ambas; por eso comparo CPU y datos.
+**¿Se pierde calidad en las fotos?**
+«Al tamaño en que se muestran casi no se nota. Abramos el detalle en las dos».
 
-**¿Qué es LCP? ¿Y FCP, TBT, CLS?**
-LCP: cuándo se ve el contenido principal. FCP: cuándo aparece lo primero. TBT: tiempo en que JavaScript impide responder. CLS: cuánto se mueve la página mientras carga.
+**¿Qué es AVIF / WebP?**
+«Formatos de imagen modernos que comprimen mejor que JPG. AVIF es el que más comprime; WebP queda de respaldo».
 
-**¿Las imágenes optimizadas pierden calidad?**
-Casi no se nota al tamaño en que se muestran. Abrir el detalle en ambas y comparar.
+**¿Qué es la caché? ¿Y si cambias algo?**
+«El navegador guarda una copia para no bajarla otra vez. La página principal siempre se revisa; el JavaScript lleva un código de versión que cambia cuando cambia su contenido. Una foto nueva se publica con otro nombre».
 
-**Si usas caché de un año, ¿cómo actualizas?**
-El HTML no se guarda un año: siempre se revalida. El JavaScript lleva una huella (`app.min.js?v=…`) que cambia con el contenido. Una foto nueva se publica con otro nombre.
+**¿Qué es LCP, FCP y CLS?**
+«LCP: cuándo se ve lo principal. FCP: cuándo aparece lo primero. CLS: cuánto salta la página al cargar».
 
-**¿Por qué sin framework?**
-Para este catálogo no hace falta. Un framework agrega peso que el usuario descarga. En un proyecto grande usaría uno, midiendo y cargando solo lo necesario.
+**¿Qué librería usaste en la optimizada?**
+«Ninguna. El navegador ya hace todo lo que necesitaba».
 
-**¿Qué aplicarías primero a una web real?**
-1) Imágenes, 2) caché, 3) quitar librerías que no se usan, 4) dejar de consultar de más.
+**¿Entonces las librerías son malas?**
+«No. El problema es cargar una completa para usar muy poco».
 
-**¿De dónde sale el CO₂?**
-Modelo *Sustainable Web Design* v4: GB × 0,3 kWh × 494 g CO₂e/kWh. Es una estimación.
+**¿Recomiendas hacer así las páginas web?**
+«Las buenas prácticas sí, siempre: optimizar imágenes, usar caché, cargar lo que se ve y no consultar de más. Hacerlo sin librerías conviene en sitios pequeños y medianos, como un catálogo».
 
-**¿Por qué el ahorro de memoria es menor?**
-Solo se mide la memoria de JavaScript. La memoria de las imágenes grandes decodificadas no entra en ese número, así que la diferencia real es mayor.
+**¿Y en un sistema grande?**
+«Usaría un framework (React, Vue o Angular) porque ordena el código de un equipo, pero cargando solo lo que cada pantalla necesita. Para datos en tiempo real usaría WebSockets: el servidor avisa cuando hay un cambio, en vez de preguntar cada rato. Y mediría antes y después».
 
-**¿Por qué Lighthouse no le da 0 a la pesada?**
-El puntaje combina varias métricas. La pesada no «salta» al cargar y Lighthouse simula la CPU a partir de una laptop rápida, pero su LCP y su peso son muy malos.
+**¿Qué aplicarías primero a una web lenta?**
+«1) Imágenes. 2) Caché. 3) Quitar lo que no se usa. 4) Reducir las consultas».
+
+**¿Qué limitaciones tiene tu trabajo?**
+«La red y el celular son simulados, no un equipo real. La batería no se mide directamente. La memoria que muestro es solo la de JavaScript. Es un catálogo sin pagos ni base de datos».
 
 **¿Cuánto costó?**
-Cero: Node, Playwright, Lighthouse, Sharp, GitHub y Vercel en plan gratuito, y fotos libres de Wikimedia Commons.
+«Cero».
+
+**¿Usaste inteligencia artificial?**
+«Sí, usé Claude como asistente para programar; las reglas del reto permiten cualquier herramienta. Yo revisé, hice cambios y puedo explicar cómo funciona».
 
 **Cambia un precio ahora.**
-Editar `data/productos.json`, guardar y recargar: cambia en las dos versiones.
+Abre `data/productos.json`, cambia el número de `"precio"`, guarda y recarga: cambia en las dos.
 
-## Plan B: falla el internet del aula
+---
 
-1. `npm start` → `http://localhost:3000` (funciona **sin internet**).
-2. La limitación **3G** de DevTools funciona igual en local.
-3. `npm test -- --ver` y `npm run medir:rapido` también funcionan sin internet.
-4. Si falla el navegador o la laptop: mostrar `resultados/capturas/`, `resultados/RESULTADOS.md` y los informes `resultados/lighthouse-*.html`.
-5. Lleva una copia de **toda la carpeta (incluida `node_modules`)** en una memoria USB. La otra computadora solo necesita Node.js.
-
-### Si algo no responde
+## 8. Plan B
 
 | Problema | Solución |
 |---|---|
-| «El puerto 3000 está ocupado» | `$env:PORT=3001; npm start` |
+| No hay internet | `npm start` → `http://localhost:3000`. La red 3G de DevTools funciona igual |
+| Puerto ocupado | `$env:PORT=3001; npm start` |
 | La página se ve vieja | `Ctrl + Shift + R` |
-| Quedó la red lenta | DevTools → Network → *No throttling*, o cerrar DevTools |
-| El carrito tiene cosas de antes | DevTools → Application → *Clear site data* |
-| El medidor estorba | Botón **ocultar**, o agregar `?medidor=0` a la dirección |
+| La red quedó lenta | DevTools → *No throttling*, o cerrar DevTools |
+| Carrito con cosas viejas | DevTools → Application → *Clear site data* |
+| Falla la laptop | Llevar la carpeta completa en USB (la otra PC necesita Node.js) y mostrar `resultados/capturas/` |
