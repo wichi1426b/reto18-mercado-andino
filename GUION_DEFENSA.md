@@ -160,7 +160,7 @@ Se actualiza cada segundo. El botón **ocultar** lo esconde.
 4. **Optimizada con DevTools (1 min).** Mismos pasos. Aparece en segundos. Haz scroll: las fotos se piden recién al verlas.
 5. **Segunda visita (30 s).** Desmarca *Disable cache*, red *No throttling*, recarga dos veces: casi 0 KB.
 6. **Paridad (1 min).** `npm test -- --ver` → **13/13**.
-7. **Resultados (1 min).** Portada: cifras, gráficos y tabla. Abre los informes Lighthouse:
+7. **Resultados (1 min).** Portada: cifras y gráficos. Si pide el detalle, abre `http://localhost:3000/resultados/RESULTADOS.md` (tabla completa). Luego los informes Lighthouse:
    - `http://localhost:3000/resultados/lighthouse-pesada.html`
    - `http://localhost:3000/resultados/lighthouse-optimizada.html`
 8. **Cierre (20 s).** «La misma aplicación, 99 % menos datos y menos trabajo para el procesador. Eso es menos gasto de saldo y de batería para el usuario».
